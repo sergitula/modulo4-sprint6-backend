@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/database');
+const routes = require('./routes');
 
 require('dotenv').config();
 
@@ -15,6 +16,9 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use(express.json());
+
+//Enpoint de peliculas 
+app.use('/api', routes);
 
 // Endpoint de prueba
 app.get('/health', (req, res) => {
