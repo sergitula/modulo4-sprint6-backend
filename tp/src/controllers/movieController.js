@@ -1,14 +1,18 @@
 const movieService = require('../services/movieService');
 const { syncMoviesFromAPI } = require('../services/movieSyncService');
 
+
 exports.getMovies = async (req, res) => {
     try {
-        const movies = await movieService.getAll();
-        res.json(movies);
+        const { page, limit, search, genre, ageRating } = req.query;
+        const result = await movieService.getAll({ page, limit, search, genre, ageRating });
+        res.status(200).json(result);
     } catch (error) {
-        res.status(500).json({ message: 'Error al obtener películas', error: error.message });
+        console.error(error);
+        res.status(500).json({ error: 'Error al obtener las películas' });
     }
 };
+
 
 exports.getMovieById = async (req, res) => {
     try {

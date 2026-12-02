@@ -1,4 +1,6 @@
 const Movie = require('../models/Movie');
+const dns = require('dns');
+dns.setDefaultResultOrder('ipv4first');
 
 const TMDB_GENRES = {
     28: 'Acción',
@@ -13,7 +15,9 @@ const TMDB_GENRES = {
     53: 'Suspenso',
 };
 
-const syncMoviesFromAPI = async (pagesToFetch = 20) => {
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const syncMoviesFromAPI = async (pagesToFetch = 5) => {
     const baseUrl = process.env.TMDB_API_URL.replace(/&?page=\d+/, '');
     const separator = baseUrl.includes('?') ? '&' : '?';
     let allRawMovies = [];
@@ -34,6 +38,8 @@ const syncMoviesFromAPI = async (pagesToFetch = 20) => {
         if (data.results && data.results.length > 0) {
             allRawMovies = allRawMovies.concat(data.results);
         }
+
+        await delay(150);
     }
 
     if (allRawMovies.length === 0) {
