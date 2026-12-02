@@ -2,7 +2,7 @@ const Movie = require('../models/Movie');
 
 class MovieService {
     async getAll() {
-        return await Movie.find().sort({ createdAt: -1 });
+        return await Movie.find().sort({ createdAt: -1, _id: -1 });
     }
 
     async getById(id) {

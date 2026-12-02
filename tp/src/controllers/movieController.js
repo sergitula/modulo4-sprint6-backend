@@ -1,4 +1,5 @@
 const movieService = require('../services/movieService');
+const { syncMoviesFromAPI } = require('../services/movieSyncService');
 
 exports.getMovies = async (req, res) => {
     try {
@@ -47,3 +48,18 @@ exports.deleteMovie = async (req, res) => {
         res.status(400).json({ message: 'Error al eliminar la película', error: error.message });
     }
 };
+
+
+exports.syncMovies = async (req, res) => {
+    try {
+        const summary = await syncMoviesFromAPI();
+        res.status(200).json({
+            message: `Sincronización completada: ${summary.inserted} películas nuevas agregadas.`,
+            ...summary,
+        });
+    } catch (error) {
+        console.error('Error en sincronización:', error.message);
+        res.status(500).json({ error: 'No se pudo sincronizar el catálogo.' });
+    }
+};
+

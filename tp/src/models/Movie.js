@@ -12,6 +12,11 @@ const movieSchema = new mongoose.Schema(
             enum: ['ATP', '+13', '+18'],
             default: 'ATP',
         },
+        externalId: {
+            type: String,
+            unique: true,
+            sparse: true, // Permite que películas creadas manualmente no tengan este campo
+        },
     },
     { timestamps: true }
 );
