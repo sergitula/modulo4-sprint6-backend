@@ -1,9 +1,6 @@
 const Movie = require('../models/Movie');
 
 class MovieService {
-    // async getAll() {
-    //     return await Movie.find().sort({ createdAt: -1, _id: -1 });
-    // }
 
     async getAll({ page = 1, limit = 12, search = '', genre = '', ageRating = '' } = {}) {
         const currentPage = Math.max(1, Number(page) || 1);
